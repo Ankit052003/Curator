@@ -1,0 +1,17 @@
+# System files
+.DS_Store
+Thumbs.db
+
+# Local extracted docs / scratch files
+assessment_extracted.txt
+
+# Backend dependencies / build artifacts
+backend/node_modules/
+backend/dist/
+backend/src/generated/
+backend/*.log
+
+# Environment files
+backend/.env
+backend/.env.*
+!backend/.env.example
