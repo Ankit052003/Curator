@@ -1,0 +1,23 @@
+node_modules/
+dist/
+coverage/
+.cache/
+*.tsbuildinfo
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Generated artifacts and local DB files
+src/generated/
+prisma/*.db
+prisma/*.db-journal
+
+# Local logs and temp outputs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+tmp-*.log

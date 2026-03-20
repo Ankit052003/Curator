@@ -5,13 +5,27 @@ Thumbs.db
 # Local extracted docs / scratch files
 assessment_extracted.txt
 
-# Backend dependencies / build artifacts
+# Backend dependencies and build artifacts
 backend/node_modules/
 backend/dist/
-backend/src/generated/
-backend/*.log
+backend/coverage/
+backend/.cache/
+backend/.tsbuildinfo
 
-# Environment files
+# Backend generated artifacts
+backend/src/generated/
+backend/prisma/*.db
+backend/prisma/*.db-journal
+
+# Backend logs and local temp outputs
+backend/*.log
+backend/npm-debug.log*
+backend/yarn-debug.log*
+backend/yarn-error.log*
+backend/pnpm-debug.log*
+backend/tmp-*.log
+
+# Backend environment files (keep example tracked)
 backend/.env
 backend/.env.*
 !backend/.env.example
