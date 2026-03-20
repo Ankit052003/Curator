@@ -2,7 +2,6 @@
 
 import { FormEvent, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import Image from "next/image";
 import { registerUser } from "@/lib/api";
 import AuthShell from "@/components/AuthShell";
 import { useAuth } from "@/context/AuthContext";
@@ -17,6 +16,7 @@ export default function RegisterPage() {
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState("");
 
@@ -33,6 +33,17 @@ export default function RegisterPage() {
   const handleRegister = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setError("");
+
+    if (password.trim().length < 8) {
+      setError("Password must be at least 8 characters long.");
+      return;
+    }
+
+    if (password !== confirmPassword) {
+      setError("Passwords do not match.");
+      return;
+    }
+
     setIsSubmitting(true);
 
     try {
@@ -91,6 +102,19 @@ export default function RegisterPage() {
           />
         </div>
 
+        <div className="auth-field">
+          <label htmlFor="confirmPassword">Confirm Password</label>
+          <input
+            autoComplete="new-password"
+            id="confirmPassword"
+            onChange={(e) => setConfirmPassword(e.target.value)}
+            placeholder="Re-enter your password"
+            required
+            type="password"
+            value={confirmPassword}
+          />
+        </div>
+
         {error ? <p className="auth-error">{error}</p> : null}
 
         <button className="auth-submit" disabled={isSubmitting} type="submit">
@@ -103,18 +127,12 @@ export default function RegisterPage() {
 
         <div className="auth-socials">
           <button
-            className="auth-google-btn"
+            className="auth-social-btn auth-google-btn"
             onClick={handleGoogleContinue}
             aria-label="Continue with Google"
             type="button"
           >
-            <Image
-              alt="Google"
-              className="auth-google-image"
-              height={29}
-              src="/image.png"
-              width={86}
-            />
+            <span>Continue with Google</span>
           </button>
         </div>
       </form>

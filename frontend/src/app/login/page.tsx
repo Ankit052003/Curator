@@ -4,7 +4,6 @@ import { FormEvent, useEffect, useState } from "react";
 import { loginUser } from "@/lib/api";
 import { useAuth } from "@/context/AuthContext";
 import { useRouter } from "next/navigation";
-import Image from "next/image";
 import AuthShell from "@/components/AuthShell";
 
 const GOOGLE_SIGNIN_URL =
@@ -59,8 +58,9 @@ export default function LoginPage() {
   return (
     <AuthShell
       activeTab="login"
-      description="Welcome back. Pick up where you left off and keep your day on track."
-      title="Welcome Back"
+      description="Securely access your workspace and continue where you left off."
+      termsText=""
+      title="Sign In"
     >
       <form className="auth-form" onSubmit={handleLogin}>
         <div className="auth-field">
@@ -110,18 +110,12 @@ export default function LoginPage() {
 
         <div className="auth-socials">
           <button
-            className="auth-google-btn"
+            className="auth-social-btn auth-google-btn"
             onClick={handleGoogleContinue}
             aria-label="Continue with Google"
             type="button"
           >
-            <Image
-              alt="Google"
-              className="auth-google-image"
-              height={29}
-              src="/image.png"
-              width={86}
-            />
+            <span>Continue with Google</span>
           </button>
         </div>
       </form>

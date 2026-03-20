@@ -53,6 +53,7 @@ export default function ForgotPasswordPage() {
     <AuthShell
       activeTab="login"
       description="No worries. Set a new password and get back to your tasks."
+      showSwitchLink={false}
       termsText="After reset, login again with your new password."
       title="Forgot Password"
     >
