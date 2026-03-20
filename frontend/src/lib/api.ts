@@ -1,6 +1,8 @@
 const API_URL = (
-  process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000"
+  process.env.NEXT_PUBLIC_API_URL ??
+  (process.env.NODE_ENV === "production" ? "" : "http://localhost:5000")
 ).replace(/\/+$/, "");
+const API_TARGET_LABEL = API_URL || "same-origin API";
 
 const REQUEST_TIMEOUT_MS = 12000;
 const GET_CACHE_TTL_MS = 15000;
@@ -152,13 +154,13 @@ const request = async <T>(path: string, init: RequestInit = {}): Promise<T> => {
   } catch (error) {
     if (error instanceof DOMException && error.name === "AbortError") {
       throw new ApiError(
-        `Request timed out. Ensure backend API is running at ${API_URL}.`,
+        `Request timed out. Ensure backend API is running at ${API_TARGET_LABEL}.`,
         408
       );
     }
 
     throw new ApiError(
-      `Unable to connect to API at ${API_URL}. Start backend server and try again.`,
+      `Unable to connect to API at ${API_TARGET_LABEL}. Start backend server and try again.`,
       0
     );
   } finally {
@@ -184,7 +186,7 @@ const request = async <T>(path: string, init: RequestInit = {}): Promise<T> => {
     if (response.status === 404) {
       throw new ApiError(
         data.message ??
-          `API route not found. Confirm backend is available at ${API_URL}.`,
+          `API route not found. Confirm backend is available at ${API_TARGET_LABEL}.`,
         response.status
       );
     }

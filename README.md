@@ -154,9 +154,52 @@ Base URL: `http://localhost:5000`
 
 1. Set backend and frontend environment variables on your platform.
 2. Ensure the backend can connect to PostgreSQL.
-3. Run Prisma generate + schema sync/migrations during backend deploy.
+3. Run Prisma schema sync/migrations during backend deploy.
 4. Build both frontend and backend in CI/CD.
 5. Set `NEXT_PUBLIC_API_URL` to deployed backend URL.
+
+### Render Deployment (Backend + Frontend)
+
+Use the root `render.yaml` blueprint:
+
+1. Push this repo to GitHub with `render.yaml`.
+2. In Render, create services from Blueprint.
+3. Fill required backend env vars:
+   - `DATABASE_URL`
+   - `DIRECT_URL`
+   - `ACCESS_SECRET`
+   - `REFRESH_SECRET`
+4. Set frontend `NEXT_PUBLIC_API_URL` to your backend Render URL (for example `https://task-management-backend.onrender.com`).
+
+Notes:
+
+- `backend/dist` should stay ignored in Git. Render builds it during deploy.
+- Backend service root is `backend` and frontend service root is `frontend` (already set in `render.yaml`).
+
+### Vercel Deployment (Backend + Frontend)
+
+Deploy as two Vercel projects from the same repository:
+
+1. Create a backend project with Root Directory set to `backend`.
+2. Create a frontend project with Root Directory set to `frontend`.
+3. Backend project env vars:
+   - `DATABASE_URL`
+   - `DIRECT_URL`
+   - `ACCESS_SECRET`
+   - `REFRESH_SECRET`
+4. Frontend project env vars:
+   - `NEXT_PUBLIC_API_URL` = your deployed backend URL
+   - `NEXT_PUBLIC_GOOGLE_SIGNIN_URL` (optional override)
+
+Backend Vercel support files:
+
+- `backend/vercel.json` routes all requests to the serverless Express handler.
+- `backend/api/index.ts` exports the Express app for Vercel Node runtime.
+
+Frontend Vercel support files:
+
+- `frontend/vercel.json` sets install/build commands.
+- `frontend/.env.production.example` documents required production env values.
 
 ## Troubleshooting
 

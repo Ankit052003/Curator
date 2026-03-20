@@ -25,7 +25,6 @@ backend/yarn-error.log*
 backend/pnpm-debug.log*
 backend/tmp-*.log
 
-# Backend environment files (keep example tracked)
+# Backend environment files
 backend/.env
 backend/.env.*
-!backend/.env.example

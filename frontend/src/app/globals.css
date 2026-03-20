@@ -5186,7 +5186,7 @@ h3 {
 
 /* Dashboard Visual Upgrade */
 body {
-  font-family: var(--font-inter), "Inter", "Segoe UI", sans-serif;
+  font-family: "Manrope", "Avenir Next", "Segoe UI", sans-serif;
 }
 
 h1,
@@ -5197,7 +5197,7 @@ h3,
 .cur-stat-card strong,
 .cur-view-tabs button,
 .cur-modal h2 {
-  font-family: var(--font-poppins), "Poppins", "Segoe UI", sans-serif;
+  font-family: "Sora", "Trebuchet MS", "Gill Sans", sans-serif;
 }
 
 .cur-shell {

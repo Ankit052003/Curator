@@ -1,0 +1,37 @@
+services:
+  - type: web
+    name: task-management-backend
+    env: node
+    rootDir: backend
+    plan: free
+    autoDeploy: true
+    healthCheckPath: /
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 20.18.0
+      - key: DATABASE_URL
+        sync: false
+      - key: DIRECT_URL
+        sync: false
+      - key: ACCESS_SECRET
+        sync: false
+      - key: REFRESH_SECRET
+        sync: false
+
+  - type: web
+    name: task-management-frontend
+    env: node
+    rootDir: frontend
+    plan: free
+    autoDeploy: true
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 20.18.0
+      - key: NEXT_PUBLIC_API_URL
+        value: https://backend-nqk5.onrender.com
+      - key: NEXT_PUBLIC_GOOGLE_SIGNIN_URL
+        value: https://accounts.google.com/signin/v2/identifier

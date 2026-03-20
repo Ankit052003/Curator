@@ -7,7 +7,6 @@ coverage/
 # Environment variables
 .env
 .env.*
-!.env.example
 
 # Generated artifacts and local DB files
 src/generated/
